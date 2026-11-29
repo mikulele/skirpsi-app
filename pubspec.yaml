@@ -1,0 +1,35 @@
+name: ar_hewan_edukasi
+description: Aplikasi Edukasi Augmented Reality Pengenalan Hewan untuk Anak Usia Dini
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # AR Dependencies
+  model_viewer_plus: ^1.9.3  # Untuk menampilkan model 3D GLB/GLTF dengan AR support
+  
+  # UI & Utilities
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+  audioplayers: ^5.2.1
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/models/
+    - assets/sounds/
+    - assets/icons/

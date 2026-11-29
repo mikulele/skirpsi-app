@@ -1,0 +1,5 @@
+# Folder untuk menyimpan assets aplikasi
+# - images/: Gambar hewan
+# - models/: Model 3D hewan (format .glb atau .gltf)
+# - sounds/: File audio suara hewan (format .mp3 atau .wav)
+# - icons/: Icon aplikasi
