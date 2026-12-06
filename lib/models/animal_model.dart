@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class Animal {
   final String name;
   final String emoji;
-  final String category;
+  final String category; // Jenis makanan: Karnivora, Herbivora, Omnivora
+  final String animalClass; // Kelas hewan: Mamalia, Reptil, Burung, Ikan
   final String description;
   final String sound;
   final String habitat;
@@ -15,6 +16,7 @@ class Animal {
     required this.name,
     required this.emoji,
     required this.category,
+    required this.animalClass,
     required this.description,
     required this.sound,
     required this.habitat,
@@ -25,12 +27,31 @@ class Animal {
 }
 
 class AnimalData {
+  static const List<String> filters = [
+    'Semua',
+    'Karnivora',
+    'Herbivora',
+    'Omnivora',
+    'Mamalia',
+    'Reptil',
+    'Burung',
+    'Ikan',
+  ];
+
+  static List<Animal> filterAnimals(List<Animal> animals, String filter) {
+    if (filter == 'Semua') return animals;
+    return animals
+        .where((a) => a.category == filter || a.animalClass == filter)
+        .toList();
+  }
+
   static List<Animal> getAnimals() {
     return [
       Animal(
         name: 'Singa',
         emoji: '🦁',
         category: 'Karnivora',
+        animalClass: 'Mamalia',
         description: 'Singa adalah raja hutan yang sangat kuat dan berani. Mereka hidup berkelompok yang disebut pride.',
         sound: 'roar',
         habitat: 'Savana Afrika',
@@ -42,6 +63,7 @@ class AnimalData {
         name: 'Gajah',
         emoji: '🐘',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Gajah adalah hewan terbesar di darat. Mereka memiliki belalai yang sangat kuat dan telinga yang besar.',
         sound: 'trumpet',
         habitat: 'Hutan dan Savana',
@@ -53,6 +75,7 @@ class AnimalData {
         name: 'Harimau',
         emoji: '🐯',
         category: 'Karnivora',
+        animalClass: 'Mamalia',
         description: 'Harimau adalah kucing besar dengan garis-garis hitam di tubuhnya. Mereka adalah pemburu yang hebat.',
         sound: 'roar',
         habitat: 'Hutan Asia',
@@ -64,6 +87,7 @@ class AnimalData {
         name: 'Panda',
         emoji: '🐼',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Panda adalah hewan lucu yang suka makan bambu. Mereka berasal dari China dan sangat langka.',
         sound: 'squeak',
         habitat: 'Hutan Bambu China',
@@ -75,6 +99,7 @@ class AnimalData {
         name: 'Zebra',
         emoji: '🦓',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Zebra adalah hewan dengan garis-garis hitam putih yang unik. Setiap zebra memiliki pola garis yang berbeda.',
         sound: 'neigh',
         habitat: 'Savana Afrika',
@@ -86,6 +111,7 @@ class AnimalData {
         name: 'Jerapah',
         emoji: '🦒',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Jerapah adalah hewan tertinggi di dunia. Leher mereka sangat panjang untuk mencapai daun di pohon tinggi.',
         sound: 'hum',
         habitat: 'Savana Afrika',
@@ -97,6 +123,7 @@ class AnimalData {
         name: 'Kuda',
         emoji: '🐴',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Kuda adalah hewan yang bisa ditunggangi. Mereka sangat cepat berlari dan setia kepada pemiliknya.',
         sound: 'neigh',
         habitat: 'Padang rumput',
@@ -108,6 +135,7 @@ class AnimalData {
         name: 'Kucing',
         emoji: '🐱',
         category: 'Karnivora',
+        animalClass: 'Mamalia',
         description: 'Kucing adalah hewan peliharaan yang lucu dan menggemaskan. Mereka suka bermain dan tidur.',
         sound: 'meow',
         habitat: 'Rumah manusia',
@@ -119,6 +147,7 @@ class AnimalData {
         name: 'Anjing',
         emoji: '🐶',
         category: 'Karnivora',
+        animalClass: 'Mamalia',
         description: 'Anjing adalah sahabat terbaik manusia. Mereka sangat setia, pintar, dan suka bermain.',
         sound: 'bark',
         habitat: 'Rumah manusia',
@@ -130,6 +159,7 @@ class AnimalData {
         name: 'Kelinci',
         emoji: '🐰',
         category: 'Herbivora',
+        animalClass: 'Mamalia',
         description: 'Kelinci adalah hewan kecil yang lucu dengan telinga panjang. Mereka suka melompat dan makan wortel.',
         sound: 'squeak',
         habitat: 'Hutan, padang rumput',
@@ -141,6 +171,7 @@ class AnimalData {
         name: 'Burung',
         emoji: '🐦',
         category: 'Omnivora',
+        animalClass: 'Burung',
         description: 'Burung adalah hewan yang bisa terbang. Mereka memiliki sayap dan paruh yang kuat.',
         sound: 'chirp',
         habitat: 'Pohon, langit',
@@ -152,12 +183,49 @@ class AnimalData {
         name: 'Ikan',
         emoji: '🐟',
         category: 'Omnivora',
+        animalClass: 'Ikan',
         description: 'Ikan adalah hewan yang hidup di air. Mereka bernapas dengan insang dan berenang dengan sirip.',
         sound: 'bubble',
         habitat: 'Laut, sungai, danau',
         food: 'Plankton, alga, ikan kecil',
         color: Colors.blue.shade300,
         modelPath: 'assets/models/fish.glb',
+      ),
+      Animal(
+        name: 'Buaya',
+        emoji: '🐊',
+        category: 'Karnivora',
+        animalClass: 'Reptil',
+        description: 'Buaya adalah reptil besar bergigi tajam. Mereka pandai berenang dan suka berjemur di tepi sungai.',
+        sound: 'hiss',
+        habitat: 'Sungai, rawa',
+        food: 'Ikan, burung, hewan kecil',
+        color: Colors.green.shade700,
+        modelPath: 'assets/models/crocodile.glb',
+      ),
+      Animal(
+        name: 'Kura-kura',
+        emoji: '🐢',
+        category: 'Herbivora',
+        animalClass: 'Reptil',
+        description: 'Kura-kura adalah reptil yang punya cangkang keras di punggungnya. Mereka berjalan pelan dan bisa hidup sangat lama.',
+        sound: 'hiss',
+        habitat: 'Darat, kolam',
+        food: 'Sayuran, daun, buah',
+        color: Colors.green,
+        modelPath: 'assets/models/turtle.glb',
+      ),
+      Animal(
+        name: 'Ular',
+        emoji: '🐍',
+        category: 'Karnivora',
+        animalClass: 'Reptil',
+        description: 'Ular adalah reptil yang tidak punya kaki. Mereka bergerak dengan meliuk-liukkan tubuhnya.',
+        sound: 'hiss',
+        habitat: 'Hutan, semak-semak',
+        food: 'Tikus, katak, telur',
+        color: Colors.lightGreen,
+        modelPath: 'assets/models/snake.glb',
       ),
     ];
   }
